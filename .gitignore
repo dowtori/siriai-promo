@@ -1,0 +1,23 @@
+# vercel / env
+.vercel
+.env*
+src/.vercel
+src/.env*.local
+
+# dependencies / build
+node_modules/
+src/node_modules/
+src/.next/
+src/out/
+
+# scratch / working artifacts (not part of the app)
+_all_paths.txt
+_photo_paths.txt
+data_raw.json
+influencers_current.tsv
+influencer_data_to_fill.csv
+
+# PII / raw reference data (not imported by the app)
+src/.leads/
+src/인터참-코드.csv
+src/.claude/settings.local.json
