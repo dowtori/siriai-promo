@@ -13,10 +13,10 @@ export type { Company };
  * 마스터시트가 더러워지지 않는다. 게이트 UI에는 노출되지 않으니 직접 입력해서 사용.
  */
 const TEST_COMPANIES: Company[] = [
-  { code: "TEST-COLOR", brand: "샘플 브랜드 (색조)", segment: "beauty", gubun: "메이크업" },
-  { code: "TEST-SKIN", brand: "샘플 브랜드 (스킨케어)", segment: "skincare", gubun: "스킨케어" },
+  { code: "TEST-COLOR", brand: "샘플 브랜드 (색조)", segment: "beauty", gubun: "메이크업", poolSize: 3184 },
+  { code: "TEST-SKIN", brand: "샘플 브랜드 (스킨케어)", segment: "skincare", gubun: "스킨케어", poolSize: 3421 },
   // 구분값이 빈 케이스(실데이터의 55%) — 중립 문구가 제대로 나오는지 확인용
-  { code: "TEST-NEUTRAL", brand: "샘플 브랜드", segment: "skincare", gubun: "" },
+  { code: "TEST-NEUTRAL", brand: "샘플 브랜드", segment: "skincare", gubun: "", poolSize: 3298 },
 ];
 
 const BY_CODE: Map<string, Company> = new Map(

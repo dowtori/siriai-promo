@@ -171,9 +171,20 @@ const NEUTRAL_COPY = {
     "브랜드의 감도에 맞춰 선별한 크리에이터 라인업입니다. 카테고리와 타깃을 공유해 주시면, 더 정밀하게 맞춘 라인업으로 다시 제안드립니다.",
 } as const;
 
-/** 회사에 맞는 세그먼트. 구분값이 없으면 노출 문구만 중립으로 덮어쓴다(데이터는 동일). */
-export function getSegmentForCompany(company: { segment: SegmentId; gubun: string }): Segment {
+/** 회사에 맞는 세그먼트.
+ *  - '네트워크 크리에이터(매칭 가능 풀)' 지표는 브랜드별 사전 산정값(company.poolSize)으로 덮어쓴다.
+ *    값은 서버에서만 결정되어 렌더 페이로드에 최종 숫자로만 실린다(생성 로직은 클라이언트로 가지 않음).
+ *  - 구분값이 없으면 노출 문구를 중립으로 덮어쓴다(로스터/차트 데이터는 동일). */
+export function getSegmentForCompany(company: {
+  segment: SegmentId;
+  gubun: string;
+  poolSize: number;
+}): Segment {
   const base = getSegment(company.segment);
-  if (company.gubun.trim()) return base;
-  return { ...base, ...NEUTRAL_COPY };
+  const metrics = base.metrics.map((m, i) =>
+    i === 0 ? { ...m, value: String(company.poolSize) } : m,
+  );
+  const withPool: Segment = { ...base, metrics };
+  if (company.gubun.trim()) return withPool;
+  return { ...withPool, ...NEUTRAL_COPY };
 }
