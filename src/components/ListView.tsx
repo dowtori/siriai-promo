@@ -266,7 +266,6 @@ function downloadRosterCsv(segment: Segment, company: Company) {
     "오디언스 성별",
     "오디언스 연령",
     "예상 CPR",
-    "예상 광고비(원)",
     "티어",
     "세그먼트",
   ]);
@@ -289,7 +288,6 @@ function downloadRosterCsv(segment: Segment, company: Company) {
       c.audienceGender,
       c.audienceAge,
       c.cpr,
-      c.adCost,
       c.tier,
       segment.label, // 중립 브랜드면 "추천 라인업"이 들어간다
     ]),
