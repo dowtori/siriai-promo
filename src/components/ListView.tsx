@@ -314,7 +314,14 @@ function Row({ cr, accent }: { cr: Creator; accent: Segment["accent"] }) {
     <tr className="border-t border-line-2 text-base transition-colors hover:bg-paper-2/70 [&>td]:px-8 [&>td]:py-4">
       <td className="font-mono text-sm tnum text-muted">{String(cr.rank).padStart(2, "0")}</td>
       <td>
-        <div className="flex items-center gap-4">
+        {/* 인터랙션은 크리에이터 컬럼(사진+핸들)에 한정 — 클릭 시 인스타그램 새 창 */}
+        <a
+          href={cr.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`@${cr.handle} 인스타그램 프로필 (새 창)`}
+          className="group inline-flex w-fit items-center gap-4 transition-opacity hover:opacity-80"
+        >
           <Image
             src={cr.photo}
             alt={`@${cr.handle}`}
@@ -324,8 +331,10 @@ function Row({ cr, accent }: { cr: Creator; accent: Segment["accent"] }) {
             className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-line"
             style={{ background: accent.tint }}
           />
-          <span className="font-mono text-[1rem] text-ink">@{cr.handle}</span>
-        </div>
+          <span className="font-mono text-[1rem] text-ink decoration-1 underline-offset-4 group-hover:underline">
+            @{cr.handle}
+          </span>
+        </a>
       </td>
       <td className="text-right font-mono text-sm tnum text-ink">{cr.followers}</td>
       <td className="text-right font-mono text-sm tnum text-ink">{cr.er.toFixed(1)}%</td>
